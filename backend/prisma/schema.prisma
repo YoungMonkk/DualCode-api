@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model NamasteTerm {
+  id          Int       @id @default(autoincrement())
+  term        String    @unique
+  description String?
+  system      String
+  mappings    Mapping[]
+}
+
+model Mapping {
+  id             Int          @id @default(autoincrement())
+  namasteTermId  Int
+  icdCode        String
+  namasteTerm    NamasteTerm  @relation(fields: [namasteTermId], references: [id], onDelete: Cascade)
+}
+
+
