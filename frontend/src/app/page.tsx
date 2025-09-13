@@ -19,6 +19,7 @@ type FhirCondition = {
 };
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:4000';
+const API_KEY = 'dc_c7f548b2ea9a853ce5c1aa6c9def7f4eb8eb75865f2eb84d0930bb90f85fcecd';
 
 export default function HomePage() {
   const [terms, setTerms] = useState<NamasteTerm[]>([]);
@@ -30,7 +31,11 @@ export default function HomePage() {
   useEffect(() => {
     async function load() {
       try {
-        const res = await fetch(`${BACKEND_URL}/terms`);
+        const res = await fetch(`${BACKEND_URL}/terms`, {
+          headers: {
+            'Authorization': `Bearer ${API_KEY}`
+          }
+        });
         const data = await res.json();
         setTerms(data);
         if (data?.length) setSelected(data[0].term);
@@ -52,7 +57,10 @@ export default function HomePage() {
     try {
       const res = await fetch(`${BACKEND_URL}/map-diagnosis`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${API_KEY}`
+        },
         body: JSON.stringify({ term: selected })
       });
       const data = await res.json();

@@ -20,10 +20,6 @@ const swaggerSpec = { ...openApiSpec, servers: [{ url: `http://localhost:${proce
 app.get('/openapi.json', (_req, res) => res.json(swaggerSpec));
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-app.get('/health', (req: Request, res: Response) => {
-  res.json({ status: 'ok' });
-});
-
 app.use('/', apiRouter);
 
 // Global error handler

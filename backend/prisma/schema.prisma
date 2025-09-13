@@ -22,4 +22,14 @@ model Mapping {
   namasteTerm    NamasteTerm  @relation(fields: [namasteTermId], references: [id], onDelete: Cascade)
 }
 
+model ApiKey {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  lastUsed    DateTime?
+  isActive    Boolean  @default(true)
+}
+
 
